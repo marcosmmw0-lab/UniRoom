@@ -1,0 +1,66 @@
+# ============================================================
+#  Compila el APK de UniRoom automáticamente en GitHub.
+#  Se ejecuta cada vez que subes cambios a la rama main
+#  (o a mano desde la pestaña Actions > "Run workflow").
+#  El APK queda en la pestaña Releases, listo para instalar.
+# ============================================================
+name: Compilar APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app_flutter
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Instalar Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Crear carpeta android (si no existe)
+        run: |
+          if [ ! -d android ]; then
+            flutter create --project-name universidad_ti --org com.uniroom --platforms=android .
+          fi
+
+      - name: Descargar dependencias
+        run: flutter pub get
+
+      - name: Compilar APK
+        run: flutter build apk --release
+
+      - name: Renombrar APK
+        run: cp build/app/outputs/flutter-apk/app-release.apk UniRoom.apk
+
+      - name: Guardar APK en Actions
+        uses: actions/upload-artifact@v4
+        with:
+          name: UniRoom-apk
+          path: app_flutter/UniRoom.apk
+
+      - name: Publicar en Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: UniRoom v1.0.${{ github.run_number }}
+          body: APK de UniRoom listo para instalar en Android.
+          files: app_flutter/UniRoom.apk
