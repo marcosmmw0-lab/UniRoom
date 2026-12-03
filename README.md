@@ -15,7 +15,7 @@
 
    También puedes entrar con **"Saltar por ahora"** o crear una cuenta nueva.
 
-> Requisito: Android 5.0 o superior. Cada vez que se sube un cambio a la rama `main`, GitHub Actions compila un APK nuevo y lo publica en Releases.
+> Requisito: Android 7.0 o superior. Cada vez que se sube un cambio a la rama `main`, GitHub Actions compila un APK nuevo y lo publica en Releases.
 
 ---
 
