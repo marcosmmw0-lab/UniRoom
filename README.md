@@ -1,5 +1,24 @@
 # UniRoom · App móvil de renta estudiantil
 
+## 📲 Instalar la app en Android
+
+1. Desde tu celular Android, descarga el APK más reciente:
+   **[⬇️ Descargar UniRoom.apk](https://github.com/marcosmmw0-lab/UniRoom/releases/latest/download/UniRoom.apk)**
+   (o entra a la sección **[Releases](https://github.com/marcosmmw0-lab/UniRoom/releases)** del repositorio).
+2. Abre el archivo descargado. Si Android lo pide, activa **"Permitir de esta fuente"** para tu navegador y regresa.
+3. Toca **Instalar**. Si Play Protect avisa que es una app desconocida, elige **"Instalar de todas formas"** (sale porque la app no viene de la Play Store).
+4. Abre **UniRoom** y en *Iniciar sesión* toca **"Usar"** para entrar con la cuenta de prueba:
+
+   | Correo | Contraseña |
+   |---|---|
+   | `ana.garcia@uanl.edu.mx` | `123456` |
+
+   También puedes entrar con **"Saltar por ahora"** o crear una cuenta nueva.
+
+> Requisito: Android 5.0 o superior. Cada vez que se sube un cambio a la rama `main`, GitHub Actions compila un APK nuevo y lo publica en Releases.
+
+---
+
 Proyecto completo: **app Flutter (Android)** + **base de datos MySQL**.
 Mantiene el mismo diseño de la Tarea 7 (morado `#5B3FC4`, fondo lila, botones redondeados, ilustración de la ciudad) y desarrolla el flujo del *Diseño conceptual* de la presentación:
 
